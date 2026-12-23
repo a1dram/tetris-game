@@ -1,5 +1,7 @@
 package game;
 
+import figures.Figure;
+
 public class Board {
     public static final int ROWS = 20;
     public static final int COLS = 10;
@@ -12,6 +14,31 @@ public class Board {
 
     public int getCell(int row, int col) {
         return cells[row][col];
+    }
+
+    public boolean canPlace(Figure figure, int x, int y) {
+        for (int row = 0; row < figure.getHeight(); ++row) {
+            for (int col = 0; col < figure.getWidth(); ++col) {
+
+                if (!figure.isOccupied(row, col)) {
+                    continue;
+                }
+
+                int boardRow = y + row;
+                int boardCol = x + col;
+
+                if (boardCol < 0 || boardCol >= COLS ||
+                    boardRow < 0 || boardRow >= ROWS) {
+                    return  false;
+                }
+
+                if (getCell(boardRow, boardCol) != 0) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     public void setCell(int row, int col, int value) {
