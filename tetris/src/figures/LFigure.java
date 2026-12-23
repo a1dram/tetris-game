@@ -1,7 +1,7 @@
 package figures;
 
 public class LFigure extends Figure {
-    private static final int ID = 7;
+    public static final int ID = 7;
 
     public LFigure() {
         super(new int[][] {

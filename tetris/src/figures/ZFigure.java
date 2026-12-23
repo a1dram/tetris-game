@@ -1,7 +1,7 @@
 package figures;
 
 public class ZFigure extends Figure {
-    private static final int ID = 5;
+    public static final int ID = 5;
 
     public ZFigure() {
         super(new int[][] {

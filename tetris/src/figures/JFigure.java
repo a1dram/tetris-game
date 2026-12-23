@@ -1,7 +1,7 @@
 package figures;
 
 public class JFigure extends Figure {
-    private static final int ID = 6;
+    public static final int ID = 6;
 
     public JFigure() {
         super(new int[][] {
