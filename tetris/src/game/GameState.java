@@ -1,7 +1,6 @@
 package game;
 
-import figures.Figure;
-import figures.TFigure;
+import figures.*;
 
 public class GameState {
     private final Board board;
@@ -13,7 +12,7 @@ public class GameState {
     public GameState() {
         board = new Board();
 
-        currentFigure = new TFigure();
+        currentFigure = new OFigure();
 
         figureX = (Board.COLS - currentFigure.getWidth()) / 2;
         figureY = 0;

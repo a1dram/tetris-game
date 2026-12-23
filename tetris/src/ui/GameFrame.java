@@ -3,7 +3,7 @@ package ui;
 import javax.swing.JFrame;
 import java.awt.Color;
 
-import game.Board;
+import game.GameState;
 import java.awt.GridBagLayout;
 
 public class GameFrame extends JFrame {
@@ -17,8 +17,8 @@ public class GameFrame extends JFrame {
 
         getContentPane().setBackground(new Color(10, 17, 35));
 
-        Board board = new Board();
-        BoardPanel boardPanel = new BoardPanel(board);
+        GameState gameState = new GameState();
+        BoardPanel boardPanel = new BoardPanel(gameState);
 
         setLayout(new GridBagLayout());
         add(boardPanel);

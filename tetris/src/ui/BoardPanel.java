@@ -98,8 +98,5 @@ public class BoardPanel extends JPanel {
             int y = row * CELL_SIZE;
             g.fillRect(0, y, BOARD_WIDTH, GRID_SIZE);
         }
-
-
     }
-
 }
