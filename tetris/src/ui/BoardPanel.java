@@ -1,6 +1,8 @@
 package ui;
 
 import game.Board;
+import figures.Figure;
+import game.GameState;
 
 import javax.swing.JPanel;
 import java.awt.Color;
@@ -20,12 +22,11 @@ public class BoardPanel extends JPanel {
             new Color(6, 12, 27);
     private static final Color GRID_COLOR =
             new Color(35, 45, 65);
-    private static final Color BLOCK_COLOR = new Color(120, 240, 190);
 
-    private final Board board;
+    private final GameState gameState;
 
-    public BoardPanel(Board board) {
-        this.board = board;
+    public BoardPanel(GameState gameState) {
+        this.gameState = gameState;
 
         setPreferredSize(new Dimension(BOARD_WIDTH, BOARD_HEIGHT));
         setBackground(BACKGROUND_COLOR);
@@ -36,20 +37,49 @@ public class BoardPanel extends JPanel {
         super.paintComponent(g);
 
         drawCells(g);
+        drawFigure(g);
         drawGrid(g);
+    }
+
+    private void drawBlock(Graphics g, int row, int col, int id) {
+        int x = col * CELL_SIZE;
+        int y = row * CELL_SIZE;
+
+        g.setColor(FigureColors.getColor(id));
+        g.fillRect(x, y, CELL_SIZE, CELL_SIZE);
     }
 
     // заполненные клетки
     private void drawCells(Graphics g) {
-        g.setColor(BLOCK_COLOR);
+        Board board = gameState.getBoard();
 
         for (int row = 0; row < Board.ROWS; ++row) {
             for (int col = 0; col < Board.COLS; ++col) {
-                if (board.getCell(row, col) != 0) {
-                    int x = col * CELL_SIZE;
-                    int y = row * CELL_SIZE;
+                int id = board.getCell(row, col);
 
-                    g.fillRect(x, y, CELL_SIZE, CELL_SIZE);
+                if (id != 0) {
+                    drawBlock(g, row, col, id);
+                }
+            }
+        }
+    }
+
+    private void drawFigure(Graphics g) {
+        Figure figure = gameState.getCurrentFigure();
+
+        int figureX = gameState.getFigureX();
+        int figureY = gameState.getFigureY();
+
+        int id = figure.getId();
+
+        for (int row = 0; row < figure.getHeight(); ++row) {
+            for (int col = 0; col < figure.getWidth(); ++col) {
+
+                if (figure.isOccupied(row, col)) {
+                    int boardRow = figureY + row;
+                    int boardCol = figureX + col;
+
+                    drawBlock(g, boardRow, boardCol, id);
                 }
             }
         }
