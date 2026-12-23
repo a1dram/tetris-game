@@ -5,9 +5,9 @@ import figures.*;
 public class GameState {
     private final Board board;
 
-    private Figure currentFigure;
-    private int figureX;
-    private int figureY;
+    private final Figure currentFigure;
+    private final int figureX;
+    private final int figureY;
 
     public GameState() {
         board = new Board();
