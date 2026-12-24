@@ -7,6 +7,7 @@ public class GameState {
 
     private final Board board;
     private final FigureGenerator figureGenerator;
+    private final GameScore gameScore;
 
     private Figure currentFigure;
     private Figure nextFigure;
@@ -16,8 +17,9 @@ public class GameState {
 
     public GameState() {
         board = new Board();
-
         figureGenerator = new FigureGenerator();
+        gameScore = new GameScore();
+
         nextFigure = figureGenerator.nextFigure();
 
         spawnFigure();
@@ -72,7 +74,10 @@ public class GameState {
 
         if (!moveDown()) {
             board.placeFigure(currentFigure, figureX, figureY);
-            board.clearFullRows();
+
+            int clearedLines = board.clearFullRows();
+
+            gameScore.addLines(clearedLines);
             spawnFigure();
         }
 
@@ -133,6 +138,10 @@ public class GameState {
 
     public int getFigureY() {
         return figureY;
+    }
+
+    public GameScore getGameScore() {
+        return gameScore;
     }
 
     public boolean isGameOver() {
