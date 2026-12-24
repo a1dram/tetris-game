@@ -6,7 +6,11 @@ import javax.swing.SwingUtilities;
 import java.lang.reflect.InvocationTargetException;
 
 public class GameLoop implements Runnable {
-    private static final int FALL_DELAY = 500;
+    private static int INITIAL_DELAY = 550;
+    private static int MIN_DELAY = 100;
+    private static int DELAY_STEP = 50;
+
+    private volatile int fallDelay = INITIAL_DELAY;
 
     private final Runnable tick;
     private final Thread thread;
@@ -15,6 +19,17 @@ public class GameLoop implements Runnable {
         this.tick = tick;
 
         thread = new Thread(this, "GameLoop");
+    }
+
+    public void updateSpeed(int level) {
+        if (level < 1) {
+            throw new IllegalArgumentException(
+                    "Уровень должень быть положительным."
+            );
+        }
+
+        int delay = INITIAL_DELAY - (level - 1) * DELAY_STEP;
+        fallDelay = Math.max(MIN_DELAY, delay);
     }
 
     public void start() {
@@ -29,7 +44,7 @@ public class GameLoop implements Runnable {
     public void run() {
         try {
             while (!Thread.currentThread().isInterrupted()) {
-                Thread.sleep(FALL_DELAY);
+                Thread.sleep(fallDelay);
 
                 IO.println("Игровой поток: " + Thread.currentThread().getName());
 
