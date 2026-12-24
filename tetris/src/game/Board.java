@@ -40,6 +40,26 @@ public class Board {
 
         return true;
     }
+    void placeFigure(Figure figure, int x, int y) {
+        if (!canPlace(figure, x, y)) {
+            throw new IllegalArgumentException(
+                    "Невозможно разместить фигуру"
+            );
+        }
+
+        int id = figure.getId();
+
+        for (int row = 0; row < figure.getHeight(); ++row) {
+            for (int col = 0; col < figure.getWidth(); ++col) {
+                if (figure.isOccupied(row, col)) {
+                    int boardRow = y + row;
+                    int boardCol = x + col;
+
+                    cells[boardRow][boardCol] = id;
+                }
+            }
+        }
+    }
 
     public void setCell(int row, int col, int value) {
         cells[row][col] = value;
