@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 import java.lang.reflect.InvocationTargetException;
 
 public class GameLoop implements Runnable {
-    private static final int FALL_DELAY = 700;
+    private static final int FALL_DELAY = 500;
 
     private final Runnable tick;
     private final Thread thread;
@@ -30,6 +30,9 @@ public class GameLoop implements Runnable {
         try {
             while (!Thread.currentThread().isInterrupted()) {
                 Thread.sleep(FALL_DELAY);
+
+                IO.println("Игровой поток: " + Thread.currentThread().getName());
+
                 SwingUtilities.invokeAndWait(tick);
             }
         } catch (InterruptedException e) {

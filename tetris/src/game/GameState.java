@@ -52,7 +52,15 @@ public class GameState {
         return tryMove(1, 0);
     }
 
-    public boolean moveDown() { return tryMove(0, 1); }
+    public boolean moveDown() {
+        return tryMove(0, 1);
+    }
+
+    public void tick() {
+        moveDown();
+
+        IO.println(" Изменения состояния: " + Thread.currentThread().getName());
+    };
 
     public boolean rotate() {
         Figure rotatedFigure = currentFigure.rotated();

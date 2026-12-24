@@ -1,5 +1,10 @@
 package ui;
 
+import controller.GameLoop;
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 import javax.swing.JFrame;
 import java.awt.Color;
 
@@ -9,6 +14,8 @@ import java.awt.GridBagLayout;
 import controller.KeyboardController;
 
 public class GameFrame extends JFrame {
+    public final GameLoop gameLoop;
+
     public GameFrame() {
         setTitle("Тетрис");
         setSize(850, 760);
@@ -29,5 +36,22 @@ public class GameFrame extends JFrame {
         keyboardController.setupKeyBindings();
 
         add(boardPanel);
+
+        gameLoop = new GameLoop(() -> {
+            gameState.tick();
+            boardPanel.repaint();
+        });
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+                gameLoop.start();
+            }
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                gameLoop.stop();
+            }
+        });
     }
 }
