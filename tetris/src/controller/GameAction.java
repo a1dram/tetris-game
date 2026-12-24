@@ -1,9 +1,8 @@
 package controller;
 
-public class GameAction {
-    @FunctionalInterface
-    public interface GameAction {
+@FunctionalInterface
+public interface GameAction {
 
-        boolean execute();
-    }
+    boolean execute();
 }
+

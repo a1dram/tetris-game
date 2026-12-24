@@ -35,7 +35,7 @@ public class KeyboardController {
 
         KeyStroke keyStroke = KeyStroke.getKeyStroke(keyCode, 0);
 
-        inputMap.put(keyStroke, actionMap);
+        inputMap.put(keyStroke, actionName);
         actionMap.put(actionName, new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
