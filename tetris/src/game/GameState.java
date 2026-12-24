@@ -67,6 +67,17 @@ public class GameState {
         return tryMove(0, 1);
     }
 
+    public boolean hardDrop() {
+        if (gameOver) {
+            return false;
+        }
+
+        figureY = getLandingY();
+        lockFigure();
+
+        return true;
+    }
+
     public int getLandingY() {
         int landingY = figureY;
 
