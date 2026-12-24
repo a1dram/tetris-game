@@ -19,7 +19,6 @@ public class GameState {
         nextFigure = figureGenerator.nextFigure();
 
         spawnFigure();
-
     }
 
     private void spawnFigure() {

@@ -103,8 +103,4 @@ public class Board {
         }
         return true;
     }
-
-    public void setCell(int row, int col, int value) {
-        cells[row][col] = value;
-    }
 }
