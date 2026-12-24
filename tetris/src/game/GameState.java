@@ -3,6 +3,8 @@ package game;
 import figures.Figure;
 
 public class GameState {
+    private boolean gameOver;
+
     private final Board board;
     private final FigureGenerator figureGenerator;
 
@@ -27,6 +29,10 @@ public class GameState {
 
         figureX = (Board.COLS - currentFigure.getWidth()) / 2;
         figureY = 0;
+
+        gameOver = !board.canPlace(
+                currentFigure, figureX, figureY
+        );
     }
 
     private boolean tryMove(int dx, int dy) {
@@ -57,6 +63,16 @@ public class GameState {
 
     public void tick() {
         moveDown();
+
+        if (gameOver) {
+            return;
+        }
+
+        if (!moveDown()) {
+            board.placeFigure(currentFigure, figureX, figureY);
+            board.clearFullRows();
+            spawnFigure();
+        }
 
         IO.println(" Изменения состояния: " + Thread.currentThread().getName());
     };
@@ -111,5 +127,9 @@ public class GameState {
 
     public int getFigureY() {
         return figureY;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
     }
 }
