@@ -6,6 +6,8 @@ import java.awt.Color;
 import game.GameState;
 import java.awt.GridBagLayout;
 
+import controller.KeyboardController;
+
 public class GameFrame extends JFrame {
     public GameFrame() {
         setTitle("Тетрис");
@@ -17,10 +19,15 @@ public class GameFrame extends JFrame {
 
         getContentPane().setBackground(new Color(10, 17, 35));
 
+        setLayout(new GridBagLayout());
+
         GameState gameState = new GameState();
         BoardPanel boardPanel = new BoardPanel(gameState);
 
-        setLayout(new GridBagLayout());
+        KeyboardController keyboardController =
+                new KeyboardController(gameState, boardPanel);
+        keyboardController.setupKeyBindings();
+
         add(boardPanel);
     }
 }
