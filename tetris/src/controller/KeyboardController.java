@@ -26,6 +26,13 @@ public class KeyboardController {
         bindKey(KeyEvent.VK_RIGHT, "moveRight", gameState::moveRight);
         bindKey(KeyEvent.VK_DOWN, "moveDown", gameState::moveDown);
         bindKey(KeyEvent.VK_UP, "rotate", gameState::rotate);
+
+        bindKey(KeyEvent.VK_A, "moveLeft", gameState::moveLeft);
+        bindKey(KeyEvent.VK_D, "moveRight", gameState::moveRight);
+        bindKey(KeyEvent.VK_S, "moveDown", gameState::moveDown);
+        bindKey(KeyEvent.VK_E, "rotate", gameState::rotate);
+
+
     }
 
     private void bindKey(int keyCode, String actionName, GameAction action) {
