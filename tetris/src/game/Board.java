@@ -40,6 +40,7 @@ public class Board {
 
         return true;
     }
+
     void placeFigure(Figure figure, int x, int y) {
         if (!canPlace(figure, x, y)) {
             throw new IllegalArgumentException(
@@ -59,6 +60,15 @@ public class Board {
                 }
             }
         }
+    }
+
+    private boolean isRowFull(int row) {
+        for (int col = 0; col < COLS; ++col) {
+            if (cells[row][col] == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public void setCell(int row, int col, int value) {
