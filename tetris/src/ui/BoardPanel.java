@@ -37,7 +37,10 @@ public class BoardPanel extends JPanel {
         super.paintComponent(g);
 
         drawCells(g);
-        drawFigure(g);
+
+        if (!gameState.isGameOver()) {
+            drawFigure(g);
+        }
         drawGrid(g);
     }
 
