@@ -26,7 +26,7 @@ public class BoardPanel extends JPanel {
     private static final Color GRID_COLOR =
             new Color(35, 45, 65);
 
-    private static final float GHOST_OPACITY = 0.25f;
+    private static final float GHOST_OPACITY = 0.1f;
 
     private final GameState gameState;
 
@@ -98,7 +98,7 @@ public class BoardPanel extends JPanel {
     private void drawGhostFigure(Graphics g) {
         int landingY = gameState.getLandingY();
 
-        if (landingY == gameState.getLandingY()) {
+        if (landingY == gameState.getFigureY()) {
             return;
         }
 
