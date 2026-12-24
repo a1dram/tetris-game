@@ -67,18 +67,32 @@ public class GameState {
         return tryMove(0, 1);
     }
 
+    public int getLandingY() {
+        int landingY = figureY;
+
+        while (board.canPlace(currentFigure, figureX, landingY + 1)) {
+            landingY++;
+        }
+
+        return landingY;
+    }
+
+    private void lockFigure() {
+        board.placeFigure(currentFigure, figureX, figureY);
+
+        int clearedLines = board.clearFullRows();
+        gameScore.addLines(clearedLines);
+
+        spawnFigure();
+    }
+
     public void tick() {
         if (gameOver) {
             return;
         }
 
         if (!moveDown()) {
-            board.placeFigure(currentFigure, figureX, figureY);
-
-            int clearedLines = board.clearFullRows();
-
-            gameScore.addLines(clearedLines);
-            spawnFigure();
+            lockFigure();
         }
 
         IO.println(" Изменения состояния: " + Thread.currentThread().getName());
