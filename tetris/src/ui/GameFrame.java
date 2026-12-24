@@ -41,7 +41,7 @@ public class GameFrame extends JFrame {
         boardPanel = new BoardPanel(gameState);
 
         KeyboardController keyboardController =
-                new KeyboardController(gameState, boardPanel);
+                new KeyboardController(gameState, boardPanel, this::refreshGame);
         keyboardController.setupKeyBindings();
 
         add(boardPanel);
