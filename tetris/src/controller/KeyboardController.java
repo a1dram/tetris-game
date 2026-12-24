@@ -1,0 +1,48 @@
+package controller;
+
+import game.GameState;
+
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.InputMap;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+
+public class KeyboardController {
+    private final GameState gameState;
+    private final JComponent component;
+
+    public KeyboardController(GameState gameState,
+                              JComponent component) {
+        this.gameState = gameState;
+        this.component = component;
+    }
+
+    public void setupKeyBindings() {
+        bindKey(KeyEvent.VK_LEFT, "moveLeft", gameState::moveLeft);
+        bindKey(KeyEvent.VK_RIGHT, "moveRight", gameState::moveRight);
+        bindKey(KeyEvent.VK_DOWN, "moveDown", gameState::moveDown);
+    }
+
+    private void bindKey(int keyCode, String actionName, GameAction action) {
+        InputMap inputMap = component.getInputMap(
+                JComponent.WHEN_IN_FOCUSED_WINDOW
+        );
+        ActionMap actionMap = component.getActionMap();
+
+        KeyStroke keyStroke = KeyStroke.getKeyStroke(keyCode, 0);
+
+        inputMap.put(keyStroke, actionMap);
+        actionMap.put(actionName, new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (action.execute()) {
+                    component.repaint();
+                }
+            }
+        });
+    }
+}
