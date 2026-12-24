@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Queue;
 
-public class FigureGeneration {
+public class FigureGenerator {
     private final Queue<Figure> figures = new ArrayDeque<>();
 
     public Figure nextFigure() {

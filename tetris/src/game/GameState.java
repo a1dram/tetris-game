@@ -1,18 +1,30 @@
 package game;
 
-import figures.*;
+import figures.Figure;
 
 public class GameState {
     private final Board board;
+    private final FigureGenerator figureGenerator;
 
     private Figure currentFigure;
+    private Figure nextFigure;
+
     private int figureX;
     private int figureY;
 
     public GameState() {
         board = new Board();
 
-        currentFigure = new OFigure();
+        figureGenerator = new FigureGenerator();
+        nextFigure = figureGenerator.nextFigure();
+
+        spawnFigure();
+
+    }
+
+    private void spawnFigure() {
+        currentFigure = nextFigure;
+        nextFigure = figureGenerator.nextFigure();
 
         figureX = (Board.COLS - currentFigure.getWidth()) / 2;
         figureY = 0;
@@ -80,6 +92,10 @@ public class GameState {
 
     public Figure getCurrentFigure() {
         return currentFigure;
+    }
+
+    public Figure getNextFigure() {
+        return nextFigure;
     }
 
     public int getFigureX() {
