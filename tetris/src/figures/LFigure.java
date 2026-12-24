@@ -11,6 +11,15 @@ public class LFigure extends Figure {
         });
     }
 
+    private LFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new LFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;

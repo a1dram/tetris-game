@@ -10,6 +10,15 @@ public class SFigure extends Figure {
         });
     }
 
+    private SFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new SFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;

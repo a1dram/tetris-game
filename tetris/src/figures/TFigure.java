@@ -10,6 +10,15 @@ public class TFigure extends Figure {
         });
     }
 
+    private TFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new TFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;

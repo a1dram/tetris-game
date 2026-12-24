@@ -10,6 +10,20 @@ public class OFigure extends Figure {
         });
     }
 
+    private OFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    public Figure rotated() {
+        return this;
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new OFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;

@@ -23,5 +23,22 @@ public abstract class Figure {
         return shape[row][col] != 0;
     }
 
+    public Figure rotated() {
+        int height = getHeight();
+        int width = getWidth();
+
+        int[][] rotatedShape = new int[width][height];
+
+        for (int row = 0; row < height; ++row) {
+            for (int col = 0; col < width; ++col) {
+                rotatedShape[col][height - 1 - row] = shape[row][col];
+            }
+        }
+
+        return createWithShape(rotatedShape);
+    }
+
+    protected abstract Figure createWithShape(int[][] shape);
+
     public abstract int getId();
 }

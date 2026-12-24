@@ -10,6 +10,15 @@ public class ZFigure extends Figure {
         });
     }
 
+    private ZFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new ZFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;

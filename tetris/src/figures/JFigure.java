@@ -11,6 +11,15 @@ public class JFigure extends Figure {
         });
     }
 
+    private JFigure(int[][] shape) {
+        super(shape);
+    }
+
+    @Override
+    protected Figure createWithShape(int[][] shape) {
+        return new JFigure(shape);
+    }
+
     @Override
     public int getId() {
         return ID;
