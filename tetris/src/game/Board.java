@@ -2,6 +2,8 @@ package game;
 
 import figures.Figure;
 
+import java.util.Arrays;
+
 public class Board {
     public static final int ROWS = 20;
     public static final int COLS = 10;
@@ -60,6 +62,37 @@ public class Board {
                 }
             }
         }
+    }
+
+    // удаление всех полных строк в поле
+    int clearFullRows() {
+        int writeRow = ROWS - 1;
+        int clearedRows = 0;
+
+        for (int readRow = ROWS - 1; readRow >= 0; --readRow) {
+            if (isRowFull(readRow)) {
+                ++clearedRows;
+                continue;
+            }
+
+            // перенос строки ниже если удалили сверху
+            if (readRow != writeRow) {
+                System.arraycopy(
+                        cells[readRow], 0,
+                        cells[writeRow], 0,
+                        COLS
+                );
+            }
+
+            --writeRow;
+        }
+
+        // зануляем верхние строки
+        for (int row = 0; row <= writeRow; ++row) {
+            Arrays.fill(cells[row], 0);
+        }
+
+        return clearedRows;
     }
 
     private boolean isRowFull(int row) {
