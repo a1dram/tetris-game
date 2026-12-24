@@ -8,28 +8,37 @@ import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
 import java.awt.Color;
 
+import game.Board;
 import game.GameState;
 import java.awt.GridBagLayout;
 
 import controller.KeyboardController;
 
 public class GameFrame extends JFrame {
-    public final GameLoop gameLoop;
+    private static final int WINDOW_WIDTH = 850;
+    private static final int WINDOW_HEIGHT = 760;
+
+    private static final Color BACKGROUND_COLOR =
+            new Color(10, 17, 35);
+
+    private final GameState gameState;
+    private final BoardPanel boardPanel;
+    private final GameLoop gameLoop;
 
     public GameFrame() {
         setTitle("Тетрис");
-        setSize(850, 760);
+        setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
 
-        getContentPane().setBackground(new Color(10, 17, 35));
+        getContentPane().setBackground(BACKGROUND_COLOR);
 
         setLayout(new GridBagLayout());
 
-        GameState gameState = new GameState();
-        BoardPanel boardPanel = new BoardPanel(gameState);
+        gameState = new GameState();
+        boardPanel = new BoardPanel(gameState);
 
         KeyboardController keyboardController =
                 new KeyboardController(gameState, boardPanel);
@@ -37,10 +46,11 @@ public class GameFrame extends JFrame {
 
         add(boardPanel);
 
-        gameLoop = new GameLoop(() -> {
-            gameState.tick();
-            boardPanel.repaint();
-        });
+//        gameLoop = new GameLoop(() -> {
+//            gameState.tick();
+//            boardPanel.repaint();
+//        });
+        gameLoop = new GameLoop(this::onGameTick);
 
         addWindowListener(new WindowAdapter() {
             @Override
@@ -53,5 +63,21 @@ public class GameFrame extends JFrame {
                 gameLoop.stop();
             }
         });
+    }
+
+    private void onGameTick() {
+        if (gameState.isGameOver()) {
+            return;
+        }
+
+        gameState.tick();
+        refreshGame();
+    }
+
+    private void refreshGame() {
+        int level = gameState.getGameScore().getLevel();
+        gameLoop.updateSpeed(level);
+
+        boardPanel.repaint();
     }
 }
