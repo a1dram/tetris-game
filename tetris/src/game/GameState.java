@@ -36,6 +36,10 @@ public class GameState {
     }
 
     private boolean tryMove(int dx, int dy) {
+        if (gameOver) {
+            return false;
+        }
+
         int newX = figureX + dx;
         int newY = figureY + dy;
 
@@ -62,8 +66,6 @@ public class GameState {
     }
 
     public void tick() {
-        moveDown();
-
         if (gameOver) {
             return;
         }
@@ -78,6 +80,10 @@ public class GameState {
     };
 
     public boolean rotate() {
+        if (gameOver) {
+            return false;
+        }
+
         Figure rotatedFigure = currentFigure.rotated();
 
         if (rotatedFigure == currentFigure) {
