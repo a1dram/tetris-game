@@ -1,30 +1,26 @@
 package controller;
 
-import game.GameState;
-
 import javax.swing.SwingUtilities;
 import java.lang.reflect.InvocationTargetException;
 
 public class GameLoop implements Runnable {
-    private static int INITIAL_DELAY = 550;
-    private static int MIN_DELAY = 100;
-    private static int DELAY_STEP = 50;
+    private static final int INITIAL_DELAY = 550;
+    private static final int MIN_DELAY = 100;
+    private static final int DELAY_STEP = 50;
 
     private volatile int fallDelay = INITIAL_DELAY;
 
     private final Runnable tick;
-    private final Thread thread;
+    private volatile Thread thread;
 
     public GameLoop(Runnable tick) {
         this.tick = tick;
-
-        thread = new Thread(this, "GameLoop");
     }
 
     public void updateSpeed(int level) {
         if (level < 1) {
             throw new IllegalArgumentException(
-                    "Уровень должень быть положительным."
+                    "Уровень должен быть положительным."
             );
         }
 
@@ -32,27 +28,42 @@ public class GameLoop implements Runnable {
         fallDelay = Math.max(MIN_DELAY, delay);
     }
 
+    // запуск и остановка вызываются из EDT
     public void start() {
+        if (thread != null) {
+            return;
+        }
+
+        thread = new Thread(this, "GameLoop");
         thread.start();
     }
 
     public void stop() {
-        thread.interrupt();
+        Thread previous = thread;
+        thread = null;
+
+        if (previous != null) {
+            previous.interrupt();
+        }
     }
 
     @Override
     public void run() {
+        Thread current = Thread.currentThread();
+
         try {
-            while (!Thread.currentThread().isInterrupted()) {
+            while (current == thread && !current.isInterrupted()) {
                 Thread.sleep(fallDelay);
 
-                IO.println("Игровой поток: " + Thread.currentThread().getName());
-
-                SwingUtilities.invokeAndWait(tick);
+                SwingUtilities.invokeAndWait(() -> {
+                    // после паузы старый шаг мог остаться в очереди EDT
+                    if (current == thread) {
+                        tick.run();
+                    }
+                });
             }
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-
+            current.interrupt();
         } catch (InvocationTargetException e) {
             throw new IllegalStateException(
                     "Ошибка в GameLoop потоке",
