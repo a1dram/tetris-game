@@ -123,20 +123,25 @@ public class BoardPanel extends JPanel {
         try {
             double scale = g2d.getTransform().getScaleX();
             // Толщина линии должна быть целым числом экранных пикселей.
-            int width = Math.max(1, (int) Math.round(GRID_SIZE * scale));
+            int width = Math.max(1, (int) Math.ceil(GRID_SIZE * scale));
+            double tx = g2d.getTransform().getTranslateX();
+            double ty = g2d.getTransform().getTranslateY();
             g2d.scale(1 / scale, 1 / scale);
+            if (scale != 1) {
+                g2d.translate(Math.floor(tx) - tx, Math.floor(ty) - ty);
+            }
             g2d.setColor(GRID_COLOR);
 
             int boardWidth = (int) Math.floor(BOARD_WIDTH * scale);
             int boardHeight = (int) Math.floor(BOARD_HEIGHT * scale);
 
             for (int col = 0; col <= Board.COLS; ++col) {
-                int x = (int) Math.round(col * CELL_SIZE * scale);
+                int x = (int) Math.floor(col * CELL_SIZE * scale);
                 g2d.fillRect(Math.min(x, boardWidth - width), 0, width, boardHeight);
             }
 
             for (int row = 0; row <= Board.ROWS; ++row) {
-                int y = (int) Math.round(row * CELL_SIZE * scale);
+                int y = (int) Math.floor(row * CELL_SIZE * scale);
                 g2d.fillRect(0, Math.min(y, boardHeight - width), boardWidth, width);
             }
         } finally {
