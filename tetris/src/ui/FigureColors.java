@@ -7,13 +7,13 @@ import java.util.Map;
 
 public final class FigureColors {
     private static final Map<Integer, Color> COLORS = Map.of (
-            IFigure.ID, new Color(0x63D9F5),
-            OFigure.ID, new Color(0xFFD166),
-            TFigure.ID, new Color(0xB794F6),
-            SFigure.ID, new Color(0x6EE7B7),
-            ZFigure.ID, new Color(0xFF7676),
-            JFigure.ID, new Color(0x809CFF),
-            LFigure.ID, new Color(0xFFB467)
+            IFigure.ID, new Color(0x5BC8E1),
+            OFigure.ID, new Color(0xEBC05E),
+            TFigure.ID, new Color(0xA888E2),
+            SFigure.ID, new Color(0x65D5A8),
+            ZFigure.ID, new Color(0xEB6D6D),
+            JFigure.ID, new Color(0x7690EB),
+            LFigure.ID, new Color(0xEBA65F)
     );
 
     private FigureColors() {}
