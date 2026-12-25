@@ -22,9 +22,9 @@ public class BoardPanel extends JPanel {
             Board.ROWS * CELL_SIZE + GRID_SIZE;
 
     private static final Color BACKGROUND_COLOR =
-            new Color(6, 12, 27);
+            new Color(0x090B0E);
     private static final Color GRID_COLOR =
-            new Color(35, 45, 65);
+            new Color(0x242A30);
 
     private static final float GHOST_OPACITY = 0.1f;
 

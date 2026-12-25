@@ -7,17 +7,17 @@ import java.awt.RenderingHints;
 
 public final class Theme {
    public static final Color BACKGROUND =
-           new Color(13, 28, 44);
+           new Color(0x14171C);
 
    public static final Color TEXT =
-           new Color(245, 247, 252);
+           new Color(0xF1F4F7);
    public static final Color SECONDARY_TEXT =
-           new Color(174, 193, 218);
+           new Color(0xA7B2C0);
 
    public static final Color ACCENT =
-           new Color(38, 163, 247);
+           new Color(0x2AA6E7);
    public static final Color PROGRESS_BACKGROUND =
-           new Color(66, 87, 112);
+           new Color(0x46515C);
 
    private static final String FONT_NAME = "Segoe UI";
 
