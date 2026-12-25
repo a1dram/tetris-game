@@ -24,7 +24,7 @@ public class BoardPanel extends JPanel {
     private static final Color BACKGROUND_COLOR =
             new Color(0x090B0E);
     private static final Color GRID_COLOR =
-            new Color(0x242A30);
+            new Color(0x20252B);
 
     private static final float GHOST_OPACITY = 0.1f;
 
