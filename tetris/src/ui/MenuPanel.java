@@ -5,7 +5,6 @@ import javax.swing.JPanel;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Insets;
 
 class MenuPanel extends JPanel {
@@ -17,21 +16,10 @@ class MenuPanel extends JPanel {
         setBackground(Theme.BACKGROUND);
         constraints.gridx = 0;
 
-        JPanel stripe = new JPanel(new GridLayout(1, 7, 5, 0));
-        stripe.setOpaque(false);
-        for (int id = 1; id <= 7; ++id) {
-            JPanel block = new JPanel();
-            block.setPreferredSize(new Dimension(17, 9));
-            block.setBackground(FigureColors.getColor(id));
-            stripe.add(block);
-        }
-
-        constraints.insets = new Insets(0, 0, 25, 0);
-        add(stripe, constraints);
         JLabel heading = new JLabel(title);
         heading.setFont(Theme.SCORE_FONT.deriveFont(46f));
         heading.setForeground(Theme.TEXT);
-        constraints.insets = new Insets(0, 0, 15, 0);
+        constraints.insets = new Insets(6, 0, 15, 0);
         add(heading, constraints);
     }
 
@@ -75,7 +63,7 @@ class MenuPanel extends JPanel {
         divider.setBackground(Theme.DIVIDER);
         divider.setPreferredSize(new Dimension(2, 36));
         GridBagConstraints line = new GridBagConstraints();
-        line.insets = new Insets(20, 0, 0, 0);
+        line.insets = new Insets(getFontMetrics(Theme.TITLE_FONT).getHeight() + 4, 0, 0, 0);
         results.add(divider, line);
         results.add(right);
 
