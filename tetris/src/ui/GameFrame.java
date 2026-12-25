@@ -8,6 +8,7 @@ import java.awt.event.WindowEvent;
 import javax.swing.JFrame;
 
 import game.GameState;
+import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 
 import controller.KeyboardController;
@@ -39,7 +40,10 @@ public class GameFrame extends JFrame {
                 new KeyboardController(gameState, gamePanel, this::refreshGame);
         keyboardController.setupKeyBindings();
 
-        add(gamePanel);
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.weightx = 1;
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        add(gamePanel, constraints);
 
         gameLoop = new GameLoop(this::onGameTick);
 
