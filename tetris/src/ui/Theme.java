@@ -16,6 +16,8 @@ public final class Theme {
 
    public static final Color ACCENT =
            new Color(0x2AA6E7);
+   public static final Color DIVIDER =
+           new Color(0x39424D);
    public static final Color PROGRESS_BACKGROUND =
            new Color(0x46515C);
 
