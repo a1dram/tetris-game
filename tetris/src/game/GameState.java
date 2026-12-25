@@ -105,8 +105,6 @@ public class GameState {
         if (!moveDown()) {
             lockFigure();
         }
-
-        IO.println(" Изменения состояния: " + Thread.currentThread().getName());
     };
 
     public boolean rotate() {
