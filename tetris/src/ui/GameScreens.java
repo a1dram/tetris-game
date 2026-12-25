@@ -3,6 +3,7 @@ package ui;
 import controller.GameLoop;
 import controller.KeyboardController;
 import game.GameState;
+import game.HighScore;
 
 import javax.swing.AbstractAction;
 import javax.swing.JPanel;
@@ -29,9 +30,10 @@ class GameScreens extends JPanel {
     private MenuPanel menuPanel;
     private GamePanel gamePanel;
     private GameState gameState;
-    private int highScore;
+    private final HighScore highScore;
 
-    GameScreens(Runnable exit) {
+    GameScreens(HighScore highScore, Runnable exit) {
+        this.highScore = highScore;
         this.exit = exit;
         setLayout(cards);
         setBackground(Theme.BACKGROUND);
@@ -41,7 +43,7 @@ class GameScreens extends JPanel {
 
     private void showMenu() {
         MenuPanel menu = new MenuPanel("ТЕТРИС");
-        menu.addStat("РЕКОРД", format.format(highScore));
+        menu.addStat("РЕКОРД", format.format(highScore.getValue()));
         menu.addButton("Начать игру", this::startGame);
         menu.addButton("Выйти", exit);
         showScreen(Screen.MENU, menu);
@@ -69,7 +71,7 @@ class GameScreens extends JPanel {
         }
 
         gameState = new GameState();
-        gamePanel = new GamePanel(gameState, highScore);
+        gamePanel = new GamePanel(gameState, highScore.getValue());
         gamePanel.setFocusable(true);
 
         KeyboardController keyboard = new KeyboardController(
@@ -100,7 +102,7 @@ class GameScreens extends JPanel {
 
     private void refreshGame() {
         int score = gameState.getGameScore().getScore();
-        highScore = Math.max(highScore, score);
+        highScore.update(score);
 
         if (gameState.isGameOver()) {
             showGameOver();
@@ -114,7 +116,7 @@ class GameScreens extends JPanel {
     private void showGameOver() {
         int score = gameState.getGameScore().getScore();
         MenuPanel menu = new MenuPanel("ИГРА ОКОНЧЕНА");
-        menu.addResults(format.format(score), format.format(highScore));
+        menu.addResults(format.format(score), format.format(highScore.getValue()));
         menu.addButton("Сыграть ещё", this::startGame);
         menu.addButton("В главное меню", this::showMenu);
         showScreen(Screen.GAME_OVER, menu);

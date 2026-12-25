@@ -1,5 +1,7 @@
 package ui;
 
+import game.HighScore;
+
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -12,11 +14,11 @@ public class GameFrame extends JFrame {
     private static final int WINDOW_WIDTH = 850;
     private static final int WINDOW_HEIGHT = 760;
 
-    public GameFrame() {
+    public GameFrame(HighScore highScore) {
         setTitle("Тетрис");
         setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
 
@@ -24,7 +26,7 @@ public class GameFrame extends JFrame {
 
         setLayout(new GridBagLayout());
 
-        GameScreens screens = new GameScreens(() ->
+        GameScreens screens = new GameScreens(highScore, () ->
                 dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING))
         );
 
@@ -37,6 +39,7 @@ public class GameFrame extends JFrame {
             @Override
             public void windowClosing(WindowEvent e) {
                 screens.stop();
+                highScore.close();
             }
         });
     }
