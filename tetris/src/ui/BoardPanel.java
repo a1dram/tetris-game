@@ -119,16 +119,28 @@ public class BoardPanel extends JPanel {
 
     // сетка
     private void drawGrid(Graphics g) {
-        g.setColor(GRID_COLOR);
+        Graphics2D g2d = (Graphics2D) g.create();
+        try {
+            double scale = g2d.getTransform().getScaleX();
+            // Толщина линии должна быть целым числом экранных пикселей.
+            int width = Math.max(1, (int) Math.round(GRID_SIZE * scale));
+            g2d.scale(1 / scale, 1 / scale);
+            g2d.setColor(GRID_COLOR);
 
-        for (int col = 0; col <= Board.COLS; ++col) {
-            int x = col * CELL_SIZE;
-            g.fillRect(x, 0, GRID_SIZE, BOARD_HEIGHT);
-        }
+            int boardWidth = (int) Math.floor(BOARD_WIDTH * scale);
+            int boardHeight = (int) Math.floor(BOARD_HEIGHT * scale);
 
-        for (int row = 0; row <= Board.ROWS; ++row) {
-            int y = row * CELL_SIZE;
-            g.fillRect(0, y, BOARD_WIDTH, GRID_SIZE);
+            for (int col = 0; col <= Board.COLS; ++col) {
+                int x = (int) Math.round(col * CELL_SIZE * scale);
+                g2d.fillRect(Math.min(x, boardWidth - width), 0, width, boardHeight);
+            }
+
+            for (int row = 0; row <= Board.ROWS; ++row) {
+                int y = (int) Math.round(row * CELL_SIZE * scale);
+                g2d.fillRect(0, Math.min(y, boardHeight - width), boardWidth, width);
+            }
+        } finally {
+            g2d.dispose();
         }
     }
 }
