@@ -18,7 +18,7 @@ public class BoardPanel extends JPanel {
 
     private static final int BOARD_WIDTH =
             Board.COLS * CELL_SIZE + GRID_SIZE;
-    private static final int BOARD_HEIGHT =
+    static final int BOARD_HEIGHT =
             Board.ROWS * CELL_SIZE + GRID_SIZE;
 
     private static final Color BACKGROUND_COLOR =
