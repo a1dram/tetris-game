@@ -17,7 +17,6 @@ public class Main {
             directory = Path.of("storage");
         }
 
-        // Читаем рекорд до запуска интерфейса, вне EDT.
         Path file = directory.resolve("highscore.txt");
         HighScore highScore = new HighScore(new HighScoreStorage(file));
 
